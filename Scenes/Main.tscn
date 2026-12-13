@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://buaq673iyr04d"]
+
+[ext_resource type="Script" uid="uid://cvh1syro6l60v" path="res://Scripts/world.gd" id="1_idj7w"]
+[ext_resource type="PackedScene" uid="uid://cwlbbji1nh5aj" path="res://Scenes/Player.tscn" id="2_kln2b"]
+[ext_resource type="PackedScene" uid="uid://dshg1yanpd2lq" path="res://Scenes/hud.tscn" id="3_kln2b"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jjgbg"]
+
+[sub_resource type="Gradient" id="Gradient_jjgbg"]
+offsets = PackedFloat32Array(0, 0.65361446, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.6146927, 0.4437526, 0.7738441, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bo1nx"]
+gradient = SubResource("Gradient_jjgbg")
+
+[node name="Main" type="Node2D" unique_id=913652536]
+script = ExtResource("1_idj7w")
+
+[node name="bg" type="MeshInstance2D" parent="." unique_id=1775112182]
+modulate = Color(0.24313726, 1, 1, 1)
+texture_filter = 1
+position = Vector2(716.458, 450.6956)
+scale = Vector2(-1442.916, 897.39124)
+mesh = SubResource("QuadMesh_jjgbg")
+texture = SubResource("GradientTexture1D_bo1nx")
+
+[node name="Player" parent="." unique_id=810006378 instance=ExtResource("2_kln2b")]
+position = Vector2(568.4193, 320.83386)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=589927039]
+autostart = true
+
+[node name="SpawnLocation" type="Node2D" parent="." unique_id=1784607408]
+position = Vector2(720, 3)
+
+[node name="HUD" parent="." unique_id=2143527595 instance=ExtResource("3_kln2b")]
+
+[node name="Spawners" type="Node2D" parent="." unique_id=544515409 groups=["spawn"]]
+
+[node name="Marker2D" type="Marker2D" parent="Spawners" unique_id=685254118 groups=["spawn"]]
+position = Vector2(1080, 3)
+
+[node name="Marker2D9" type="Marker2D" parent="Spawners" unique_id=718426085 groups=["spawn"]]
+position = Vector2(1080, 900)
+
+[node name="Marker2D2" type="Marker2D" parent="Spawners" unique_id=1166468465 groups=["spawn"]]
+position = Vector2(360, 3)
+
+[node name="Marker2D3" type="Marker2D" parent="Spawners" unique_id=2108480310 groups=["spawn"]]
+position = Vector2(0, 3)
+
+[node name="Marker2D4" type="Marker2D" parent="Spawners" unique_id=2035631836 groups=["spawn"]]
+position = Vector2(720, 900)
+
+[node name="Marker2D7" type="Marker2D" parent="Spawners" unique_id=854258729 groups=["spawn"]]
+position = Vector2(1440, 3)
+
+[node name="Marker2D8" type="Marker2D" parent="Spawners" unique_id=1949222027 groups=["spawn"]]
+position = Vector2(1440, 900)
+
+[node name="Marker2D5" type="Marker2D" parent="Spawners" unique_id=1610504806 groups=["spawn"]]
+position = Vector2(360, 900)
+
+[node name="Marker2D6" type="Marker2D" parent="Spawners" unique_id=134620608 groups=["spawn"]]
+position = Vector2(0, 900)
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d3ajqqa5d4x5h"]
+
+[ext_resource type="Script" uid="uid://w8ss4ghbssrk" path="res://Scripts/wepon.gd" id="1_kt6dl"]
+[ext_resource type="Texture2D" uid="uid://jnv4fogy3sw" path="res://Images/WeponSprites/Arm.png" id="2_np7j3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_np7j3"]
+size = Vector2(126, 126)
+
+[node name="Wepon" type="Area2D" unique_id=195527095]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_kt6dl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=517427204]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_np7j3")
+
+[node name="AnchorPoint" type="Node2D" parent="." unique_id=785354771]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365928271]
+rotation = 1.5707964
+scale = Vector2(0.029, 0.029)
+texture = ExtResource("2_np7j3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

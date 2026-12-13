@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://qauvora7av2l"]
+
+[ext_resource type="Script" uid="uid://6bvhnngti6ub" path="res://Scripts/damage_number.gd" id="1_n4jia"]
+
+[node name="DamageNumber" type="Node2D" unique_id=1359309201]
+script = ExtResource("1_n4jia")
