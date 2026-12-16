@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c71yjkrfwvdwv"]
+
+[node name="Control" type="Control" unique_id=69544787]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 400.0
+
+[node name="Button" type="Button" parent="." unique_id=740657729]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 400.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1961437406]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 175.0
+offset_bottom = 225.0
+
+[node name="Description" type="Label" parent="." unique_id=646911541]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 225.0
+offset_right = 175.0
+offset_bottom = 375.0
