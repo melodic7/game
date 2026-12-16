@@ -1,6 +1,6 @@
 # Player.gd
 extends CharacterBody2D
-signal ILeveledUp()
+signal UpgradeNow()
 
 
 const SPEED = 900.0
@@ -68,4 +68,4 @@ func _DidIKillSomeone(exp_gained: int) -> void:
 		level += 1
 		ExpNeeded = 125 * (level + 1)
 		print("Level Up! Now level: ", level)
-		ILeveledUp.emit()
+		UpgradeNow.emit()
