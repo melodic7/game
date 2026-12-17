@@ -1,12 +1,19 @@
 extends Node2D
 
-@onready var player := get_tree().get_first_node_in_group("Player")
+const POWER_GAIN_PER_LEVEL := 1.15
+
+var player: Player
 
 func _ready() -> void:
+	player = get_tree().get_first_node_in_group("Player") as Player
 	if player:
-		# Connect the player's signal to a function on THIS node
-		player.UpgradeNow.connect(OnNewWave)
+		player.leveled_up.connect(_on_level_up)
+	else:
+		push_warning("UpgradeMenu: no node in group 'Player'.")
 
-# This function runs when the player emits UpgradeNow
-func OnNewWave() -> void:
-	print("Player leveled up! Open upgrade menu here.")
+# Placeholder upgrade: swap this body for a real menu (pause, buttons, pick one).
+func _on_level_up(new_level: int) -> void:
+	player.weapon_power *= POWER_GAIN_PER_LEVEL
+	if player.current_weapon:
+		player.current_weapon.power = player.weapon_power
+	print("Level %d: weapon power is now %.2f" % [new_level, player.weapon_power])

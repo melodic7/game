@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://do5lfpq2dysdi" path="res://Scripts/player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://cmsunywnrf3cr" path="res://Images/icon.svg" id="2_gntrk"]
-[ext_resource type="PackedScene" uid="uid://dvxwplqhrghx0" path="res://Scenes/player_camera.tscn" id="3_gntrk"]
+[ext_resource type="PackedScene" uid="uid://qauvora7av2l" path="res://Scenes/damage_number.tscn" id="3_gntrk"]
 [ext_resource type="PackedScene" uid="uid://d3ajqqa5d4x5h" path="res://Scenes/wepon.tscn" id="4_dewec"]
+[ext_resource type="PackedScene" uid="uid://dvxwplqhrghx0" path="res://Scenes/player_camera.tscn" id="5_5ixxa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwg30"]
 size = Vector2(126, 126)
@@ -20,4 +21,6 @@ texture = ExtResource("2_gntrk")
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_nwg30")
 
-[node name="PlayerCamera" parent="." unique_id=723682720 instance=ExtResource("3_gntrk")]
+[node name="DamageDumber" parent="." unique_id=723682720 instance=ExtResource("3_gntrk")]
+
+[node name="PlayerCamera" parent="." unique_id=1344904777 instance=ExtResource("5_5ixxa")]

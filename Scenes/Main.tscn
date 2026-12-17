@@ -26,6 +26,12 @@ texture = SubResource("GradientTexture1D_bo1nx")
 
 [node name="Player" parent="." unique_id=810006378 instance=ExtResource("2_kln2b")]
 position = Vector2(568.4193, 320.83386)
+level = null
+Exp = null
+orbit_radius = null
+punch_distance = null
+punch_duration = null
+punch_rest = null
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=589927039]
 autostart = true

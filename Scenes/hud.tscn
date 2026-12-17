@@ -1,43 +1,14 @@
 [gd_scene format=3 uid="uid://dshg1yanpd2lq"]
 
 [ext_resource type="FontFile" uid="uid://dsyh6vfvq0b4f" path="res://Fonts/daydream_3/Daydream DEMO.otf" id="1_e0onf"]
-
-[sub_resource type="GDScript" id="GDScript_3gfia"]
-script/source = "extends CanvasLayer
-
-@onready var text_label: Label = $Control/Label
-@onready var my_xp: Control = get_node_or_null(\"Level Bar/XPNeeded/CurrentXp\")
-@onready var Level:Label = $\"Level Bar/XPNeeded/Level\"
-
-var wave_controller: Node
-var player: Node
-
-func _ready() -> void:
-	if not my_xp:
-		push_error(\"Could not find CurrentXP! Check the exact node names and hierarchy under CanvasLayer.\")
-	player = get_tree().get_first_node_in_group(\"Player\")
-	var spawner = get_tree().get_first_node_in_group(\"spawn\")
-	if spawner:
-		wave_controller = spawner.get_parent()
-
-func _process(_delta: float) -> void:
-	if wave_controller and text_label:
-		text_label.text = \"Wave: \" + str(wave_controller.wave_count) + \" | Enemies: \" + str(wave_controller.enemies_alive) + \" / \" + str(wave_controller.MaxCount)
-	
-	if player:
-		if my_xp and player.ExpNeeded > 0:
-			my_xp.anchor_right = clamp(float(player.Exp) / float(player.ExpNeeded), 0.0, 1.0)
-		
-		if Level:
-			Level.text = \"Level: \" + str(player.level)
-"
+[ext_resource type="Script" uid="uid://coqcrimgopehs" path="res://Scripts/hud.gd" id="1_fccik"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3gfia"]
 font = ExtResource("1_e0onf")
 font_color = Color(1, 1, 0, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=2143527595]
-script = SubResource("GDScript_3gfia")
+script = ExtResource("1_fccik")
 
 [node name="Control" type="Control" parent="." unique_id=808567344]
 layout_mode = 3
@@ -78,6 +49,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="XPNeeded" type="Panel" parent="Level Bar" unique_id=1631822843]
+modulate = Color(0, 1, 0, 1)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -90,16 +62,30 @@ offset_right = 720.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="CurrentXp" type="ColorRect" parent="Level Bar/XPNeeded" unique_id=536794676]
-layout_mode = 0
-offset_bottom = 40.0
-color = Color(0, 0.6666667, 0, 1)
+[node name="CurrentXp" type="ProgressBar" parent="Level Bar/XPNeeded" unique_id=822987221]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 4.0
+value = 4.0
+rounded = true
+show_percentage = false
 
-[node name="Level" type="Label" parent="Level Bar/XPNeeded" unique_id=1428460768]
-layout_mode = 0
-offset_left = 700.0
-offset_top = -45.0
-offset_right = 740.0
-offset_bottom = -22.0
+[node name="Level" type="Label" parent="." unique_id=1428460768]
+modulate = Color(1, 1, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = 375.0
+offset_right = 0.5
+offset_bottom = 401.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("1_e0onf")

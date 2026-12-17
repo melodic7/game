@@ -1,68 +1,67 @@
-#world.gd
 extends Node2D
 
-@export var Enemy: PackedScene = preload("res://Scenes/Enemy.tscn")
+signal status_changed(wave: int, alive: int, total: int)
 
-var wave_count: int = 1
-var enemies_to_spawn: int = 0
-var enemies_alive: int = 0
-var wave_active: bool = false
-var MaxCount : int = 0
+@export var enemy_scene: PackedScene = preload("res://Scenes/Enemy.tscn")
+@export var wave_break_time: float = 2.0
+
+var wave_count := 1
+var enemies_to_spawn := 0
+var enemies_alive := 0
+var wave_total := 0
+var wave_active := false
+
+var spawn_points: Array[Node2D] = []
+var player: Player
+
+@onready var spawn_timer: Timer = $SpawnTimer
 
 func _ready() -> void:
-	if Enemy == null:
-		Enemy = load("res://Scenes/Enemy.tscn")
-	if Enemy == null:
-		push_error("Enemy scene not found. Check the path or assign it in the Inspector.")
+	spawn_points.assign(get_tree().get_nodes_in_group("spawn"))
+	player = get_tree().get_first_node_in_group("Player") as Player
+	if spawn_points.is_empty():
+		push_error("No nodes in group 'spawn'.")
+		return
+	if player == null:
+		push_error("No node in group 'Player'.")
 		return
 	start_wave()
 
-func start_wave() -> int:
-	enemies_to_spawn = randi_range(4, 10) * wave_count
-	enemies_alive = enemies_to_spawn
-	MaxCount = enemies_to_spawn
+func start_wave() -> void:
+	wave_total = randi_range(4, 10) * wave_count
+	enemies_to_spawn = wave_total
+	enemies_alive = wave_total
 	wave_active = true
-	$SpawnTimer.start()
-	print("Wave ", wave_count, " started! Enemies to spawn: ", enemies_to_spawn)
-	return MaxCount
+	spawn_timer.start()
+	print("Wave %d started: %d enemies" % [wave_count, wave_total])
+	_emit_status()
 
 func _on_spawn_timer_timeout() -> void:
-	# Stop spawning if we hit the limit for this wave
 	if enemies_to_spawn <= 0:
-		$SpawnTimer.stop()
+		spawn_timer.stop()
 		return
+	_spawn_enemy()
 
-	var nodes = get_tree().get_nodes_in_group("spawn")
-	if nodes.is_empty():
-		push_warning("No nodes found in group 'spawn'")
-		return
-
-	var player = get_tree().get_first_node_in_group("Player")
-	if player == null:
-		push_warning("No node found in group 'Player'")
-		return
-
-	# Pick a random spawn point and spawn 1 enemy there
-	var node = nodes.pick_random()
-	var enemy_instance = Enemy.instantiate()
-	enemy_instance.global_position = node.global_position
-
-	# Track deaths: tree_exited fires when the enemy is queue_freed
-	enemy_instance.tree_exited.connect(_on_enemy_defeated)
-	enemy_instance.YouKilledABadGuy.connect(player._DidIKillSomeone)
-
-	add_child(enemy_instance)
+func _spawn_enemy() -> void:
+	var enemy: Enemy = enemy_scene.instantiate()
+	add_child(enemy)  # add to tree before positioning
+	enemy.global_position = spawn_points.pick_random().global_position
+	enemy.died.connect(_on_enemy_died)
+	enemy.died.connect(player.add_exp)
 	enemies_to_spawn -= 1
 
-func _on_enemy_defeated() -> void:
+func _on_enemy_died(_exp_amount: int) -> void:
 	enemies_alive -= 1
-
-	# Wave is over when everything has spawned and everything is dead
+	_emit_status()
 	if wave_active and enemies_to_spawn <= 0 and enemies_alive <= 0:
-		wave_active = false
-		wave_count += 1
-		print("Wave cleared! Next wave: ", wave_count)
-		await get_tree().create_timer(2.0).timeout
-		start_wave()
-		
-	
+		_finish_wave()
+
+func _finish_wave() -> void:
+	wave_active = false
+	wave_count += 1
+	print("Wave cleared. Next wave: ", wave_count)
+	await get_tree().create_timer(wave_break_time).timeout
+	start_wave()
+
+func _emit_status() -> void:
+	status_changed.emit(wave_count, enemies_alive, wave_total)

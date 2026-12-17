@@ -1,36 +1,50 @@
-# Enemy.gd
+class_name Enemy
 extends CharacterBody2D
 
-signal YouKilledABadGuy(exp_amount)
+signal died(exp_amount: int)
 
-const SPEED = 300.0
-var hp: float = 23.0
-var dead: bool = false
+const SPEED := 300.0
+const BASE_HP := 23.0
+const EXP_REWARD := 25
+const KNOCKBACK_DECAY := 1800.0
 
-@onready var player = get_tree().get_first_node_in_group("Player")
+var hp: float
+var dead := false
+var knockback := Vector2.ZERO
+var player: Player
 
 func _ready() -> void:
-	# Enemies are spawned as children of the World node, so the parent holds wave_count
-	var world = get_parent()
+	add_to_group("Enemies")
+	hp = BASE_HP
+	var world = get_parent()  # untyped so wave_count resolves at runtime
 	if world and "wave_count" in world:
-		hp = 23.0 * (1.0 + (world.wave_count / 10.0))
+		hp = BASE_HP * (1.0 + world.wave_count / 10.0)
 
-	# Ignore physical collisions with the player so enemies don't stick to them
+	player = get_tree().get_first_node_in_group("Player") as Player
 	if player:
 		add_collision_exception_with(player)
 		player.add_collision_exception_with(self)
 
-func _physics_process(_delta: float) -> void:
-	if dead or player == null:
+func _physics_process(delta: float) -> void:
+	if dead:
 		return
-	var direction = (player.global_position - global_position).normalized()
-	velocity = direction * SPEED
+	knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+	if is_instance_valid(player):
+		velocity = global_position.direction_to(player.global_position) * SPEED + knockback
+	else:
+		velocity = knockback
 	move_and_slide()
 
-func AmIDead() -> void:
-	# Guard so an enemy hit by two weapon hits in the same frame only pays out XP once
-	if dead or hp > 0:
+func take_damage(amount: float, push_dir: Vector2 = Vector2.ZERO, push_force: float = 0.0) -> void:
+	if dead:
 		return
+	hp -= amount
+	knockback = push_dir * push_force
+	DamageNumber.spawn(get_tree().current_scene, global_position, amount)
+	if hp <= 0.0:
+		_die()
+
+func _die() -> void:
 	dead = true
-	YouKilledABadGuy.emit(25)
+	died.emit(EXP_REWARD)
 	queue_free()
