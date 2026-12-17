@@ -12,8 +12,8 @@ func _ready() -> void:
 		push_warning("UpgradeMenu: no node in group 'Player'.")
 
 # Placeholder upgrade: swap this body for a real menu (pause, buttons, pick one).
-func _on_level_up(new_level: int) -> void:
+func _on_level_up(level: int) -> void:
 	player.weapon_power *= POWER_GAIN_PER_LEVEL
 	if player.current_weapon:
 		player.current_weapon.power = player.weapon_power
-	print("Level %d: weapon power is now %.2f" % [new_level, player.weapon_power])
+	print("Level %d: weapon power is now %.2f" % [level, player.weapon_power])

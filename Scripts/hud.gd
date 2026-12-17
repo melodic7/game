@@ -22,7 +22,6 @@ func _on_status_changed(wave: int, alive: int, total: int) -> void:
 	status_label.text = "Wave: %d | Enemies: %d / %d" % [wave, alive, total]
 
 func _on_progress_changed(level: int, exp_points: int, exp_needed: int) -> void:
-	print("XP: ", exp_points, "/", exp_needed, " bar class: ", xp_bar.get_class(), " size: ", xp_bar.size)
 	level_label.text = "Level : " + str(level)
 	xp_bar.max_value = exp_needed
 	xp_bar.value = exp_points
