@@ -2,10 +2,17 @@
 
 [ext_resource type="FontFile" uid="uid://dsyh6vfvq0b4f" path="res://Fonts/daydream_3/Daydream DEMO.otf" id="1_e0onf"]
 [ext_resource type="Script" uid="uid://coqcrimgopehs" path="res://Scripts/hud.gd" id="1_fccik"]
+[ext_resource type="Shader" uid="uid://bnwjy6l64lsau" path="res://Shaders/Vignette.gdshader" id="3_bjfho"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3gfia"]
 font = ExtResource("1_e0onf")
 font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwg30"]
+shader = ExtResource("3_bjfho")
+shader_parameter/alpha = 0.0
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 1.0
 
 [node name="HUD" type="CanvasLayer" unique_id=2143527595]
 script = ExtResource("1_fccik")
@@ -89,3 +96,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("1_e0onf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1822296644]
+material = SubResource("ShaderMaterial_nwg30")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

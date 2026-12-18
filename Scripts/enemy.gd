@@ -6,12 +6,14 @@ signal died(exp_amount: int)
 
 const SPEED := 300.0
 const BASE_HP := 23.0
+const BASE_DMG := 40.0
 const EXP_REWARD := 25
 const KNOCKBACK_DECAY := 1800.0
 const SHAKE_ON_HIT := 2.0
 const SHAKE_ON_DEATH := 6.0
 
 var hp: float
+var dmg: float = BASE_DMG
 var dead := false
 var knockback := Vector2.ZERO
 var player: Player
@@ -29,6 +31,7 @@ func _ready() -> void:
 
 	player = get_tree().get_first_node_in_group("Player") as Player
 	if player:
+		dmg = BASE_DMG * (1.0 + (float(player.level) + 3.0) / 100.0)
 		add_collision_exception_with(player)
 		player.add_collision_exception_with(self)
 
@@ -80,3 +83,7 @@ func _shake_camera(amount: float) -> void:
 	var cam = get_viewport().get_camera_2d()  # untyped: the camera may not have add_shake
 	if cam and cam.has_method("add_shake"):
 		cam.add_shake(amount)
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		body.HP -= dmg

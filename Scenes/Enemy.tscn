@@ -15,9 +15,17 @@ position = Vector2(8.940697e-07, 0)
 scale = Vector2(60, 59.000004)
 mesh = SubResource("QuadMesh_vjy8b")
 
+[node name="Area2D" type="Area2D" parent="." unique_id=746542827]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=780545352]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_6d7bn")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=931671834]
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_6d7bn")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=665756198]
 scale = Vector2(3, 3)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
